@@ -222,7 +222,7 @@ var CAPTIONS=['us. always us.','my favourite view.','this smile. forever.','mine
     document.getElementById('letterTo').textContent='My dearest '+data.to+',';
     var body=document.getElementById('letterBody');
     var paras=data.text.split(/\n\s*\n/);
-    var spots=[1,4,7,10],pi=0;
+    var spots=[3,7,10,12],pi=0;
     paras.forEach(function(p,idx){
       var d=document.createElement('div');d.className='body';d.textContent=p;body.appendChild(d);
       var sp=document.createElement('div');sp.style.height='18px';body.appendChild(sp);
