@@ -175,13 +175,13 @@ var CAPTIONS=['us. always us.','my favourite view.','this smile. forever.','mine
   var data;
   try{data=dec(hash[1]);}catch(e){}
   document.getElementById('writer').classList.add('hidden');
-  var CODE='paruli143';
+  var CODE='inthisworlditsjustus';
   function openSealed(){document.getElementById('gate').classList.add('hidden');document.getElementById('sealedView').classList.remove('hidden');}
   if(location.hash.indexOf('preview=1')>=0||sessionStorage.getItem('letter-code-ok')==='1'){openSealed();}
   else{
     document.getElementById('gate').classList.remove('hidden');
     var tryCode=function(){
-      var v=document.getElementById('codeInput').value.trim().toLowerCase();
+      var v=document.getElementById('codeInput').value.toLowerCase().replace(/[^a-z0-9]/g,'');
       if(v===CODE){sessionStorage.setItem('letter-code-ok','1');openSealed();}
       else{document.getElementById('codeMsg').textContent='galat code, jaan 🌸 phir se socho';document.getElementById('codeMsg').style.cssText='font-family:Caveat,cursive;font-size:30px;color:#e7548c;margin-top:12px';}
     };
