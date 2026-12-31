@@ -93,6 +93,17 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
       </div>
     </div>
   </section>
+  <section id="gate" class="hidden">
+    <h1>ek secret code? 🌸</h1>
+    <div class="bouquet">💐</div>
+    <div class="card">
+      <div class="question">ye letter sirf ek ke liye hai</div>
+      <div class="qsub">Yash ne jo code bataya hai, woh daalo</div>
+      <input id="codeInput" placeholder="secret code" autocomplete="off" style="text-align:center">
+      <button class="btn mainbtn" id="codeBtn">Kholo 💗</button>
+      <div id="codeMsg"></div>
+    </div>
+  </section>
   <section id="sealedView" class="hidden">
     <h1 id="forName">a letter for you <span class="heart">♥</span></h1>
     <div id="locked">
@@ -164,7 +175,19 @@ var CAPTIONS=['us. always us.','my favourite view.','this smile. forever.','mine
   var data;
   try{data=dec(hash[1]);}catch(e){}
   document.getElementById('writer').classList.add('hidden');
-  document.getElementById('sealedView').classList.remove('hidden');
+  var CODE='paruli143';
+  function openSealed(){document.getElementById('gate').classList.add('hidden');document.getElementById('sealedView').classList.remove('hidden');}
+  if(location.hash.indexOf('preview=1')>=0||sessionStorage.getItem('letter-code-ok')==='1'){openSealed();}
+  else{
+    document.getElementById('gate').classList.remove('hidden');
+    var tryCode=function(){
+      var v=document.getElementById('codeInput').value.trim().toLowerCase();
+      if(v===CODE){sessionStorage.setItem('letter-code-ok','1');openSealed();}
+      else{document.getElementById('codeMsg').textContent='galat code, jaan 🌸 phir se socho';document.getElementById('codeMsg').style.cssText='font-family:Caveat,cursive;font-size:30px;color:#e7548c;margin-top:12px';}
+    };
+    document.getElementById('codeBtn').onclick=tryCode;
+    document.getElementById('codeInput').addEventListener('keydown',function(e){if(e.key==='Enter')tryCode();});
+  }
   if(!data){document.getElementById('forName').textContent='this letter is broken 💔';return;}
   document.title='a letter for '+data.to+' — by '+(data.from||'Yash');
   var fn=document.getElementById('forName');fn.innerHTML='';
