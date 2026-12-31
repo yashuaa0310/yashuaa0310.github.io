@@ -149,8 +149,9 @@ var CAPTIONS=['us. always us.','my favourite view.','this smile. forever.','mine
     requestAnimationFrame(drawP);})(0);
   function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
   function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))));}
+  var DEFAULT={"to": "Paruli", "from": "Yash", "text": "It's strange how knowing you more only makes me love you more.\n\nI don't even remember properly what my days felt like before you.\n\nYou make me want to become better — not for the world, just to be worthy of you.\nPeople say love is complicated, but with you it feels simple.\n\nIt's showing up.\nIt's laughing at stupid jokes, forgiving fast, and saying goodnight even on the most tired days.\nYou are my peace and my excitement together.\nAnd out of everyone in this world, we found each other.\nThat's my favourite part till now, and always my first thought in almost everything that I do.\n\nSomewhere between our first conversation\nand all the small moments after it,\nyou quietly became my favourite thought.\n\nNow every beautiful sunset makes me think of you.\nEvery good song, I want you to hear it with me.\nEvery quiet night, yours is the last name in my mind\nbefore I fall asleep.\n\nI don't know when it happened exactly.\nThere was no big moment, no loud beginning.\nYou just slowly became the person\nbehind my smile, behind my plans,\nbehind every \"I wish you were here.\"\n\nSo if 2027 asks me what I want,\nmy answer is simple —\nmore days, more laughs, more goodnights with you.\n\n\nKuthun chalu karu?\n\nKorya kagdaavar lihava tula, ki tula manatach thevava…\nSang, tuzhya niragas cheheryala mi kiti tari vela baghava…\nTuzhya athvanit jagava, ki tula swapnat baghava…\nAni sang jara, mi mazhya devala kiti tari vela maghava…???\nKhup kashta nahi lagle he sagla vichar karayla — tuzhe photos, videos ani tula athvan karunach lihila ahe… 😁\n\nManat thevava ki shabdat lihava..?\nChandrat pahava ki phoolat shodhava?\nTuch sang ata, tula mi kasa japava??\nMandava kavitet, ki gaanyat gungunava..\nSangava bolnyatun, ki pustakatun vachava..\nPan shevti prashna matra hach…\nTuch sang ata, tula devakadhe kitida maghava?\n\n\nIk, ha varsha khup rough hota aaplya sathi.\nBut hyani ek goshta tar kalala aaplyala — ki aapan ek-mekansathich banlo ahot.\nAta tuch bagh na, aapan dogha pan lamb zhalo, but then aapan dogha pan ek-mekannach shodhat hoto dusryan madhe..\n\nAnd ik, ata mi badalo ahe.. pan mi tuzha aadhi cha Yash parat kasa banu, hyacha purna prayatna karen. Karan kiti kahi zhala tari majhi paruli ahes na tu…\nAnd yaa, I love you… and I will always love you.\nI want you to stay with me — always, till my last breath.\nSometimes I don't know what I'm crying for,\nand I don't think I could love you more…\nBut this time, please, just don't go. Don't ever say goodbye to me.\n\nI LOVE YOU…"};
   var hash=location.hash.match(/l=([A-Za-z0-9\-_]+)/);
-  if(!hash){
+  if(!hash&&location.search.indexOf('write')>=0){
     var link='';
     document.getElementById('seal').onclick=function(){
       var to=document.getElementById('to').value.trim();
@@ -173,7 +174,7 @@ var CAPTIONS=['us. always us.','my favourite view.','this smile. forever.','mine
     return;
   }
   var data;
-  try{data=dec(hash[1]);}catch(e){}
+  try{data=hash?dec(hash[1]):DEFAULT;}catch(e){data=DEFAULT;}
   document.getElementById('writer').classList.add('hidden');
   var CODE='inthisworlditsjustus';
   function openSealed(){document.getElementById('gate').classList.add('hidden');document.getElementById('sealedView').classList.remove('hidden');}
@@ -204,7 +205,7 @@ var CAPTIONS=['us. always us.','my favourite view.','this smile. forever.','mine
   fn.appendChild(document.createTextNode('a letter for '+data.to+' '));
   var heart=document.createElement('span');heart.className='heart';heart.textContent='♥';fn.appendChild(heart);
   var unlock=new Date(2027,0,1,0,0,0);if(location.hash.indexOf('preview=1')>=0)unlock=new Date(Date.now()-1000);
-  var key='letter-by-yash-tries-'+hash[1].slice(0,24);
+  var key='letter-by-yash-tries-paruli';
   var tries=parseInt(localStorage.getItem(key)||'0',10)||0;
   var teases=['nice try, jaan. 🌸','not yet. midnight means midnight.','patience… flowers are blooming.','sealed means sealed.','counting your tries, by the way.','still no. but cute that you tried.','the bouquet is watching you wait.'];
   var teaseEl=document.getElementById('tease'),env=document.getElementById('env');
