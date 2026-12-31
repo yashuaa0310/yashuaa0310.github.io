@@ -97,7 +97,7 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
     <h1>This letter is for the one I want in my entire world… 🌸</h1>
     <div class="bouquet">💐</div>
     <div class="card">
-      <div class="question">16+65-97x4 cha answer sang… nahi yet? Magh code sang 😉😆</div>
+      <div class="question" id="gateQ">16+65-97x4 cha answer sang… nahi yet? Magh code sang 😉😆</div>
       <div class="qsub">code daal, chikki 💗</div>
       <input id="codeInput" placeholder="secret code" autocomplete="off" style="text-align:center">
       <button class="btn mainbtn" id="codeBtn">Open my chikki 💗</button>
@@ -180,10 +180,20 @@ var CAPTIONS=['us. always us.','my favourite view.','this smile. forever.','mine
   if(location.hash.indexOf('preview=1')>=0||sessionStorage.getItem('letter-code-ok')==='1'){openSealed();}
   else{
     document.getElementById('gate').classList.remove('hidden');
+    var wrong=0;
     var tryCode=function(){
-      var v=document.getElementById('codeInput').value.toLowerCase().replace(/[^a-z0-9]/g,'');
-      if(v===CODE){sessionStorage.setItem('letter-code-ok','1');openSealed();}
-      else{document.getElementById('codeMsg').textContent='aree deva kiti visarshil ga baby...???!!';document.getElementById('codeMsg').style.cssText='font-family:Caveat,cursive;font-size:30px;color:#e7548c;margin-top:12px';}
+      var raw=document.getElementById('codeInput').value.toLowerCase().replace(/\s+/g,'');
+      var v=raw.replace(/[^a-z0-9]/g,'');
+      var maths=['2x','x^4/4','x^4/4+c','(x^4)/4','(x^4)/4+c','x4/4','x4/4+c'];
+      if(v===CODE||maths.indexOf(raw)>=0){sessionStorage.setItem('letter-code-ok','1');openSealed();}
+      else{
+        wrong++;
+        document.getElementById('codeMsg').textContent='aree deva kiti visarshil ga baby...???!!';
+        document.getElementById('codeMsg').style.cssText='font-family:Caveat,cursive;font-size:30px;color:#e7548c;margin-top:12px';
+        if(wrong===1)document.getElementById('gateQ').textContent='x^2 cha differentiation sang… nahi yet? Magh code sang 😉😆';
+        else if(wrong>=2)document.getElementById('gateQ').textContent='x^3 cha integration sang… nahi yet? Magh code sang 😉😆';
+        document.getElementById('codeInput').value='';
+      }
     };
     document.getElementById('codeBtn').onclick=tryCode;
     document.getElementById('codeInput').addEventListener('keydown',function(e){if(e.key==='Enter')tryCode();});
