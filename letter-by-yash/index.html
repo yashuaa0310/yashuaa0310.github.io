@@ -170,7 +170,7 @@ var CAPTIONS=['us. always us.','my favourite view.','this smile. forever.','mine
   var fn=document.getElementById('forName');fn.innerHTML='';
   fn.appendChild(document.createTextNode('a letter for '+data.to+' '));
   var heart=document.createElement('span');heart.className='heart';heart.textContent='♥';fn.appendChild(heart);
-  var unlock=new Date(2027,0,1,0,0,0);
+  var unlock=new Date(2027,0,1,0,0,0);if(location.hash.indexOf('preview=1')>=0)unlock=new Date(Date.now()-1000);
   var key='letter-by-yash-tries-'+hash[1].slice(0,24);
   var tries=parseInt(localStorage.getItem(key)||'0',10)||0;
   var teases=['nice try, jaan. 🌸','not yet. midnight means midnight.','patience… flowers are blooming.','sealed means sealed.','counting your tries, by the way.','still no. but cute that you tried.','the bouquet is watching you wait.'];
